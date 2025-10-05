@@ -10,7 +10,7 @@
 - `python-dotenv` library
 
 ## Setup 
-First you will need to create a virtual environment (optional but recommended) do this in your terminal of your project directory:
+First you will need to create a virtual environment (optional but recommended) do this in your terminal of your project directory in VS-code:
 ```bash
 python -m venv venv
 venv\Scripts\Activate
