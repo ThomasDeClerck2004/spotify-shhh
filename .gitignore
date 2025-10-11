@@ -1,8 +1,16 @@
+# Python
 __pycache__/
 *.pyc
-.env
 .cache
 .DS_Store
-venv/
 .idea/
 *.log
+
+# Build artifacts
+/dist/
+/build/
+/*.spec
+
+# Virtual env
+.env
+.venv/
