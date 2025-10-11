@@ -17,4 +17,4 @@ SPOTIPY_REDIRECT_URI=http://127.0.0.1:8000/callback
 Note: Replace `your_spotify_client_id` and `your_spotify_client_secret` with the values from your Spotify Developer application.
 
 ## Finally
-Copy the given Spotify shortcut to your desktop and delete your old spotify shortcut.
+Right-click the .bat file, select "Create shortcut," move the shortcut to your desktop, then optionally right-click the shortcut, choose "Properties," click "Change Icon," select an icon, and apply the changes.
