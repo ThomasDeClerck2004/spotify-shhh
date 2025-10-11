@@ -2,6 +2,7 @@ import os
 import spotipy
 import time
 import logging
+import psutil
 from spotipy.oauth2 import SpotifyOAuth
 from pycaw.pycaw import AudioUtilities, ISimpleAudioVolume
 from dotenv import load_dotenv
@@ -54,7 +55,19 @@ def set_app_volume_low(app_name: str, is_ad: bool):
     except Exception as e:
         logging.error(f"Failed to set volume for {app_name}: {e}, is this app installed?")
 
+# Function to check if Spotify is running
+def is_spotify_running():
+    for process in psutil.process_iter(['name']):
+        if process.info['name'] and process.info['name'].lower() == "spotify.exe":
+            return True
+    return False
+
 while True:
+    # Exit the script if Spotify is closed
+    if not is_spotify_running():
+        logging.info("Spotify has been closed. Exiting script.")
+        break
+
     is_ad = spotify_api()
     set_app_volume_low("Spotify.exe", is_ad)
     time.sleep(1.5)
